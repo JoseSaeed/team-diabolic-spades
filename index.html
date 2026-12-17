@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEAM DIABOLIC SPADES</title>
+<meta name="description" content="Web oficial del clan TEAM DIABOLIC SPADES de COD Mobile: galería de jugadas, miembros y reclutamiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0c;--panel:#141519;--line:#2a2c33;--ink:#eceae6;--mute:#9a9ca3;--red:#e3061a;--red2:#ff2a3c;--side:300px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rajdhani,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Black Ops One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.5vw,46px)}
+a{color:var(--red2)}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:700;letter-spacing:.02em}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;background:#0d0e11;color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+body.admin main,body.admin footer{margin-left:var(--side)}
+@media(max-width:900px){body.admin main,body.admin footer{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#admin{position:fixed;inset:0 auto 0 0;width:var(--side);background:#0f1013;border-right:2px solid var(--red);overflow-y:auto;z-index:40;padding:18px 18px 40px}
+#admin h3{font-size:22px;color:var(--red2);margin:4px 0 2px}
+#admin .who{color:var(--mute);font-size:14px;margin-bottom:14px}
+#admin fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 14px;padding:12px}
+#admin legend{padding:0 6px;font-weight:700;color:var(--ink)}
+#admin label{display:block;font-size:14px;color:var(--mute);margin:8px 0 4px}
+#admin .row{display:flex;gap:8px;align-items:center}
+#admin .row input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--red)}
+#admin .mem{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+#admin .mem button{min-height:32px;padding:0 10px;font-size:13px;flex:none}
+#admin .acc{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+#admin .acc small{display:block;color:var(--mute);overflow-wrap:anywhere}
+#admin .acc .bt{display:flex;gap:6px;margin-top:6px}
+#admin .acc button{min-height:32px;padding:0 10px;font-size:13px}
+#admin .tagp{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;background:#f5c542;color:#000;margin-left:4px}
+#admin .tagok{background:#2ecc71}
+#admin .save{width:100%;margin-top:6px}
+#admin .msg{font-size:14px;color:var(--mute);min-height:20px;margin-top:6px}
+#sideBtn{position:fixed;left:12px;bottom:12px;z-index:50;display:none}
+@media(max-width:900px){#admin{transform:translateX(-102%);transition:transform .25s}#admin.open{transform:none}body.admin #sideBtn{display:block}}
+</style>
+<aside id="admin" class="hide" aria-label="Ajustes del administrador">
+  <h3>Ajustes</h3>
+  <div class="who">Panel solo para el administrador del clan</div>
+  <fieldset><legend>Cuentas del clan</legend>
+    <div id="aAcc"><div class="msg">Cargando…</div></div>
+  </fieldset>
+  <fieldset><legend>Portada</legend>
+    <label for="aTag">Lema del clan</label><input id="aTag" maxlength="90">
+    <label for="aAnn">Anuncio destacado</label><textarea id="aAnn" rows="2" maxlength="240" placeholder="Vacío = sin anuncio"></textarea>
+    <label for="aEmb">Emblema del clan (imagen cuadrada)</label><input id="aEmb" type="file" accept="image/*">
+    <label for="aBg">Fondo propio (captura del clan)</label><input id="aBg" type="file" accept="image/*">
+    <button class="ghost save" id="aBgReset" type="button">Volver al fondo original</button>
+  </fieldset>
+  <fieldset><legend>Reclutamiento</legend>
+    <div class="row"><input type="checkbox" id="aRec"><label for="aRec" style="margin:0">Reclutamiento abierto</label></div>
+    <label for="aReq">Requisitos (uno por línea)</label><textarea id="aReq" rows="4" maxlength="600"></textarea>
+    <label for="aContact">WhatsApp de contacto (uno por línea)</label><textarea id="aContact" rows="3" maxlength="400" placeholder="+34 600 000 000 (Nombre)"></textarea>
+  </fieldset>
+  <fieldset><legend>Redes sociales</legend>
+    <label for="aFb">Facebook (enlace)</label><input id="aFb" type="url" placeholder="https://www.facebook.com/…">
+    <label for="aIg">Instagram (enlace)</label><input id="aIg" type="url" placeholder="https://www.instagram.com/…">
+    <label for="aTt">TikTok (enlace)</label><input id="aTt" type="url" placeholder="https://www.tiktok.com/@…">
+  </fieldset>
+  <fieldset><legend>Galería</legend>
+    <div class="row"><input type="checkbox" id="aUp"><label for="aUp" style="margin:0">Miembros pueden subir</label></div>
+    <label style="margin-top:10px">Puedes borrar cualquier publicación desde la galería.</label>
+  </fieldset>
+  <fieldset><legend>Miembros del clan</legend>
+    <div id="aMembers"></div>
+    <label for="aMName">Nombre en el juego</label><input id="aMName" maxlength="30">
+    <label for="aMRank">Rango</label>
+    <select id="aMRank"><option>Líder</option><option>Co-líder</option><option selected>Miembro</option></select>
+    <button class="ghost save" id="aMAdd" type="button">Añadir miembro</button>
+  </fieldset>
+  <button class="save" id="aSave" type="button">Guardar ajustes</button>
+  <div class="msg" id="aMsg" role="status"></div>
+</aside>
+<button id="sideBtn" type="button" aria-controls="admin">Ajustes</button>
+
+<main>
+<style>
+#hero{position:relative;min-height:min(94vh,860px);display:grid;align-items:end;overflow:hidden;background:#120203}
+#hero svg,#heroImg{position:absolute;inset:0;width:100%;height:100%}
+#heroImg{background-size:cover;background-position:center}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,0) 40%,rgba(10,10,12,.85) 85%,var(--bg))}
+#hero .wrap{position:relative;z-index:2;padding:40px 20px 48px;width:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center}
+#hero #heroSvg{opacity:.55}
+.emb{width:100%;max-width:640px;justify-self:end;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 0 0 2px var(--red),0 0 60px rgba(227,6,26,.55),0 20px 50px #000}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}.emb{justify-self:center;max-width:520px;order:-1}}
+#hero h1{font-size:clamp(38px,6.2vw,86px);color:var(--red);text-shadow:0 0 28px rgba(227,6,26,.65),0 4px 0 #000;letter-spacing:.01em}
+#tag{font-size:clamp(18px,2.4vw,24px);font-weight:600;margin:10px 0 0;max-width:60ch}
+.pill{display:inline-block;margin-top:14px;padding:4px 12px;border:1px solid var(--red);border-radius:3px;font-weight:700;font-size:15px;background:rgba(0,0,0,.5)}
+nav{position:sticky;top:0;z-index:30;background:rgba(10,10,12,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:14px 14px}
+nav a:hover{color:var(--red2)}
+#ann{background:var(--red);color:#fff;font-weight:700;font-size:19px}
+#ann .wrap{padding-top:14px;padding-bottom:14px}
+</style>
+<style>
+nav .wrap{align-items:center}
+#acct{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none;padding:6px 0}
+#acct button{min-height:38px;padding:0 14px;font-size:15px}
+#acct span{color:var(--mute);font-size:15px;white-space:nowrap}
+#pend{background:#2a2207;color:#f5c542;font-weight:700}
+#pend .wrap{padding-top:10px;padding-bottom:10px}
+</style>
+<section id="hero">
+  <div id="heroImg" class="hide"></div>
+  <svg id="heroSvg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050506"/><stop offset=".55" stop-color="#3a0408"/><stop offset="1" stop-color="#7a0a0f"/></linearGradient>
+      <radialGradient id="fire" cx=".62" cy=".72" r=".5"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".75"/><stop offset=".4" stop-color="#c3110f" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <radialGradient id="flash"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#ffb020"/><stop offset="1" stop-color="#ff3000" stop-opacity="0"/></radialGradient>
+      <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+      <symbol id="op" viewBox="0 0 130 130">
+        <path d="M18 18 Q30 2 46 10 Q54 16 52 24 L16 26 Z"/>
+        <circle cx="38" cy="30" r="9"/>
+        <path d="M22 40 L50 40 L56 84 L18 84 Z"/>
+        <path d="M44 44 L92 50 L92 57 L42 56 Z"/>
+        <rect x="52" y="44" width="70" height="7" rx="1"/>
+        <rect x="64" y="51" width="7" height="14" rx="1"/>
+        <rect x="40" y="46" width="16" height="10" rx="2"/>
+        <path d="M18 84 L34 84 L28 128 L12 128 Z"/>
+        <path d="M38 84 L54 84 L66 128 L50 128 Z"/>
+      </symbol>
+    </defs>
+    <rect width="1600" height="800" fill="url(#sky)"/>
+    <rect width="1600" height="800" fill="url(#fire)"/>
+    <g fill="#1a0507" opacity=".9">
+      <path d="M0 560 L0 430 L60 430 L60 380 L110 380 L110 450 L170 450 L170 340 L210 320 L250 340 L250 470 L320 470 L320 400 L360 400 L380 360 L400 400 L440 400 L440 500 L520 500 L520 420 L560 420 L560 300 L600 300 L600 260 L640 300 L640 480 L720 480 L720 410 L780 410 L780 520 L860 520 L860 380 L900 350 L940 380 L940 470 L1010 470 L1010 330 L1060 330 L1060 450 L1130 450 L1130 390 L1180 360 L1230 390 L1230 500 L1300 500 L1300 420 L1360 420 L1360 300 L1400 280 L1440 300 L1440 460 L1520 460 L1520 400 L1600 400 L1600 560 Z"/>
+    </g>
+    <g fill="#2b0a0c" opacity=".55" filter="url(#blur)"><ellipse cx="420" cy="420" rx="260" ry="70"/><ellipse cx="1180" cy="360" rx="320" ry="80"/><ellipse cx="820" cy="520" rx="400" ry="60"/></g>
+    <rect y="600" width="1600" height="200" fill="#070708"/>
+    <path d="M0 610 Q200 585 420 612 T860 604 T1300 612 T1600 600 L1600 640 L0 640 Z" fill="#0d0d0f"/>
+    <g stroke="#ffcf6a" stroke-width="3" stroke-linecap="round" opacity=".85">
+      <line x1="470" y1="502" x2="1060" y2="468"/><line x1="330" y1="560" x2="1190" y2="536"/><line x1="640" y1="586" x2="1330" y2="560"/>
+    </g>
+    <g fill="#030304" stroke="#e3061a" stroke-width="1.2">
+      <use href="#op" x="290" y="430" width="210" height="210"/>
+      <use href="#op" x="150" y="488" width="190" height="190"/>
+      <use href="#op" x="480" y="512" width="170" height="170"/>
+    </g>
+    <circle cx="486" cy="503" r="34" fill="url(#flash)"/><circle cx="342" cy="561" r="30" fill="url(#flash)"/><circle cx="642" cy="586" r="28" fill="url(#flash)"/>
+    <g fill="#141214" opacity=".95">
+      <use href="#op" x="1050" y="400" width="150" height="150" transform="rotate(-28 1125 475) scale(-1 1) translate(-2250 0)"/>
+      <use href="#op" x="1200" y="455" width="140" height="140" transform="rotate(22 1270 525) scale(-1 1) translate(-2540 0)"/>
+      <use href="#op" x="1330" y="500" width="120" height="120" transform="scale(-1 1) translate(-2780 0)"/>
+    </g>
+    <g stroke="#fff" stroke-width="5" stroke-linecap="round">
+      <path d="M1090 452 l-14 -14 M1120 452 l14 -14 M1090 482 l-14 14 M1120 482 l14 14"/>
+      <path d="M1250 522 l-12 -12 M1276 522 l12 -12 M1250 548 l-12 12 M1276 548 l12 12"/>
+    </g>
+    <g font-family="Rajdhani,sans-serif" font-weight="700" font-size="22">
+      <rect x="1180" y="38" width="380" height="36" fill="#000" opacity=".55"/><text x="1196" y="63" fill="#ff2a3c">DS_Reaper</text><text x="1330" y="63" fill="#fff">✕ enemigo_01</text>
+      <rect x="1180" y="80" width="380" height="36" fill="#000" opacity=".55"/><text x="1196" y="105" fill="#ff2a3c">DS_Ghost</text><text x="1330" y="105" fill="#fff">✕ enemigo_07</text>
+      <rect x="1180" y="122" width="380" height="36" fill="#000" opacity=".55"/><text x="1196" y="147" fill="#ff2a3c">DS_Viper</text><text x="1330" y="147" fill="#fff">✕ enemigo_12</text>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div>
+    <h1>TEAM DIABOLIC SPADES</h1>
+    <p id="tag">Clan competitivo de COD Mobile</p>
+    <span class="pill" id="recPill">Reclutamiento abierto</span>
+    </div>
+    <img class="emb hide" id="emb" src="data:," alt="Emblema del clan: calavera con puro delante de una escalera de picas" width="640" height="640">
+  </div>
+</section>
+<nav><div class="wrap"><a href="#galeria">Galería</a><a href="#subir" id="navUp" class="hide">Subir</a><a href="#miembros">Miembros</a><a href="#unete">Únete</a>
+  <div id="acct"><button type="button" id="btnLogin">Acceso clan</button></div></div></nav>
+<div id="pend" class="hide"><div class="wrap" id="pendTxt"></div></div>
+<div id="ann" class="hide"><div class="wrap" id="annTxt"></div></div>
+
+<style>
+.sec{padding:56px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card .m{aspect-ratio:16/10;background:#000;display:block;width:100%;object-fit:cover;border:0;padding:0;cursor:zoom-in}
+.card video.m{cursor:auto;object-fit:contain}
+.card .b{padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:start}
+.card .t{font-weight:700;font-size:18px;line-height:1.2}
+.card .s{color:var(--mute);font-size:14px}
+.card .del{min-height:34px;padding:0 10px;font-size:13px;background:transparent;border:1px solid var(--line);color:var(--mute);flex:none}
+.card .del:hover{border-color:var(--red);color:var(--red2)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;background:var(--red);color:#fff;margin-right:6px;vertical-align:2px}
+#status,.empty{color:var(--mute);padding:28px;border:1px dashed var(--line);border-radius:6px;text-align:center}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:20px}
+#lb img{max-width:100%;max-height:86vh}
+#lb button{position:absolute;top:14px;right:14px}
+</style>
+<section class="sec" id="galeria"><div class="wrap">
+  <div class="head"><h2>Galería del clan</h2>
+    <div class="tabs" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="image" aria-pressed="false">Fotos</button><button type="button" data-f="video" aria-pressed="false">Vídeos</button></div>
+  </div>
+  <div id="status">Cargando la galería…</div>
+  <div id="grid"></div>
+</div></section>
+
+<style>
+#subir{background:#111216;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.up{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.drop{border:2px dashed var(--red);border-radius:8px;padding:30px 18px;text-align:center;background:rgba(227,6,26,.06)}
+.drop.on{background:rgba(227,6,26,.18)}
+#upForm label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+#upMsg{min-height:24px;margin-top:10px;color:var(--mute)}
+#prev{margin-top:12px;max-height:220px;border-radius:6px;max-width:100%}
+@media(max-width:760px){.up{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec hide" id="subir"><div class="wrap up">
+  <div><h2>Sube tu jugada</h2><p>Fotos y vídeos de tus partidas con el clan. Solo los miembros aprobados de TEAM DIABOLIC SPADES pueden publicar; el resto solo puede verlo. Máximo 50 MB por archivo.</p></div>
+  <form id="upForm">
+    <div class="drop" id="drop"><strong>Arrastra aquí un archivo</strong><br><span style="color:var(--mute)">o elígelo abajo (imagen o vídeo)</span></div>
+    <label for="upFile">Archivo</label><input id="upFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" required>
+    <img id="prev" class="hide" alt="Vista previa">
+    <label for="upTitle">Título</label><input id="upTitle" maxlength="80" placeholder="Ej.: Nuke en Nuketown" required>
+    <button type="submit" style="margin-top:14px;width:100%" id="upBtn">Publicar</button>
+    <div id="upMsg" role="status"></div>
+  </form>
+</div></section>
+
+<style>
+#roster{display:grid;gap:12px}
+#roster details{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+#roster summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 18px;font-family:"Black Ops One",Impact,sans-serif;font-size:24px;color:var(--red2)}
+#roster summary::-webkit-details-marker{display:none}
+#roster summary::after{content:"";width:12px;height:12px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);transition:transform .2s;flex:none}
+#roster details[open] summary::after{transform:rotate(-135deg)}
+#roster summary small{font-family:Rajdhani,sans-serif;font-size:16px;color:var(--mute);font-weight:700;margin-left:auto}
+.rkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;padding:0 18px 18px}
+.mbr{background:#0d0e11;border-left:4px solid var(--red);padding:12px 16px;border-radius:4px}
+.mbr b{font-size:20px}
+.mbr.lead{border-left-color:#f5c542;background:linear-gradient(90deg,rgba(245,197,66,.12),#0d0e11)}
+</style>
+<section class="sec" id="miembros"><div class="wrap">
+  <div class="head"><h2>Miembros del clan</h2></div>
+  <div id="roster"></div>
+</div></section>
+
+<style>
+#unete{background:linear-gradient(90deg,#3a0408,#120203)}
+#unete .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+#req{list-style:none;margin:0;padding:0;font-size:19px;font-weight:600}
+#req li{position:relative;padding:6px 0 6px 28px;border-bottom:1px solid rgba(255,255,255,.08)}
+#req li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;background:var(--red);transform:rotate(45deg)}
+.wa{display:flex;flex-direction:column;gap:10px}
+.wa a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;background:#0a0a0c;border:1px solid var(--line);border-left:4px solid #25d366;border-radius:4px;color:var(--ink);text-decoration:none;font-weight:700;font-size:19px}
+.wa a:hover{border-color:#25d366}
+.wa small{color:var(--mute);font-weight:600;font-size:15px;margin-left:auto}
+.wa i{color:#25d366;font-size:28px}
+.soc{display:flex;flex-wrap:wrap;gap:16px}
+.soc:empty{display:none}
+.soc a{display:block;text-decoration:none;border-radius:50%;transition:transform .15s}
+.soc a:hover{transform:scale(1.1)}
+.soc a.off{opacity:.45;cursor:default}
+.soc i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.soc .fb i{background:#1877f2;font-size:34px}
+.soc .ig i,.soc .tt i{border-radius:14px}
+.soc .ig i{font-size:34px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.soc .tt i{font-size:28px;background:#000;box-shadow:inset 0 0 0 1px #444;text-shadow:-2px -1px 0 #25f4ee,2px 1px 0 #fe2c55}
+@media(max-width:760px){#unete .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="unete"><div class="wrap">
+  <div><h2 id="recH">¿Quieres unirte?</h2><p id="recTxt">El clan está reclutando jugadores.</p><h3 style="font-size:24px;margin:18px 0 10px">Requisitos</h3><ul id="req"></ul></div>
+  <div><h3 style="font-size:24px;margin:0 0 10px">Síguenos</h3><div id="socU" class="soc"></div>
+    <h3 style="font-size:24px;margin:22px 0 10px;display:flex;align-items:center;gap:10px"><i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:30px" aria-hidden="true"></i>Contacto por WhatsApp</h3><div id="contact" class="wa"></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding:22px 20px}
+</style>
+<footer><div class="wrap"><div id="socF" class="soc" style="margin:0 0 14px"></div>TEAM DIABOLIC SPADES · Clan de COD Mobile. Web de fans, sin relación oficial con el juego.</div></footer>
+<div id="lb" class="hide" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="lbX">Cerrar</button><img id="lbImg" alt=""></div>
+
+<style>
+#auth{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:16px}
+#auth .box{width:min(100%,420px);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;padding:22px;max-height:94vh;overflow-y:auto}
+#auth h3{font-size:26px;color:var(--red2);margin-bottom:6px}
+#auth label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+#auth .sw{display:flex;gap:6px;margin:10px 0 4px}
+#auth .sw button{flex:1;background:transparent;border:1px solid var(--line);color:var(--ink)}
+#auth .sw button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#auth .go{width:100%;margin-top:16px}
+#auth .lnk{background:none;border:0;color:var(--red2);padding:0;min-height:36px;font-weight:600;text-decoration:underline}
+#authMsg{min-height:22px;margin-top:12px;color:var(--mute)}
+#authMsg.ok{color:#2ecc71}#authMsg.err{color:var(--red2)}
+#auth .x{float:right;min-height:36px;padding:0 12px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+</style>
+<div id="auth" class="hide" role="dialog" aria-modal="true" aria-labelledby="authH">
+  <div class="box">
+    <button class="x" type="button" id="authX">Cerrar</button>
+    <h3 id="authH">Acceso clan</h3>
+    <div class="sw" role="group" aria-label="Modo"><button type="button" data-m="in" aria-pressed="true">Entrar</button><button type="button" data-m="up" aria-pressed="false">Registrarse</button></div>
+    <form id="authF" novalidate>
+      <div id="fName" class="hide"><label for="auName">Nombre en el juego</label><input id="auName" maxlength="40" autocomplete="nickname"></div>
+      <div id="fEmail"><label for="auEmail">Email</label><input id="auEmail" type="email" autocomplete="email"></div>
+      <div id="fPass"><label for="auPass">Contraseña</label><input id="auPass" type="password" autocomplete="current-password" minlength="8"></div>
+      <div id="fPass2" class="hide"><label for="auPass2">Repite la contraseña</label><input id="auPass2" type="password" autocomplete="new-password" minlength="8"></div>
+      <button class="go" type="submit" id="authGo">Entrar</button>
+    </form>
+    <button class="lnk" type="button" id="authForgot">He olvidado mi contraseña</button>
+    <div id="authMsg" role="status"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const CONF=/type=(signup|email)/.test(location.hash);
+const SB_URL='https://aozigbuaxinzymplrsbm.supabase.co',SB_KEY='sb_publishable_1x5Q_ZyPWVD0S4Lso1jMig_hviB6iNg';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEF={tag:'Clan competitivo de COD Mobile',ann:'',rec:true,req:'',contact:'',fb:'',ig:'',tt:'',uploads:true,members:[],heroAsset:'',emblem:''};
+let newEmb=undefined,cfg={...DEF},posts=[],filter='all',session=null,profile=null,isAdmin=false,isMember=false,draftMembers=[],mDirty=false,newBg=undefined,authMode='in';
+const pub=p=>sb.storage.from('media').getPublicUrl(p).data.publicUrl;
+
+/* ---------- render config ---------- */
+function renderSoc(){
+  const L=[['fb','facebook-f','Facebook',cfg.fb],['ig','instagram','Instagram',cfg.ig],['tt','tiktok','TikTok',cfg.tt]];
+  const h=L.map(([c,i,n,u])=>/^https:\/\//.test(u||'')?`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}" title="${n}"><i class="fa-brands fa-${i}" aria-hidden="true"></i></a>`:'').join('');
+  $('#socU').innerHTML=h;$('#socF').innerHTML=h;
+}
+function renderContact(){
+  const lines=(cfg.contact||'').split('\n').map(l=>l.trim()).filter(Boolean),box=$('#contact');
+  if(!lines.length){box.textContent='Pregunta al líder dentro del juego.';return}
+  box.innerHTML=lines.map(l=>{const num=(l.match(/[+\d][\d\s]{6,}/)||[''])[0].trim(),dig=num.replace(/\D/g,''),name=(l.match(/\(([^)]+)\)/)||['',''])[1];
+    return dig?`<a href="https://wa.me/${dig}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>${esc(num)}${name?`<small>${esc(name)}</small>`:''}</a>`:`<p>${esc(l)}</p>`}).join('');
+}
+function renderRoster(){
+  const ms=cfg.members||[],G=[['Líder',m=>m.r==='Líder'],['Co-líderes',m=>m.r==='Co-líder'],['Miembros',m=>m.r!=='Líder'&&m.r!=='Co-líder']];
+  $('#roster').innerHTML=G.map(([t,f],i)=>{const l=ms.filter(f);return `<details${i<2?' open':''}><summary>${t}<small>${l.length}</small></summary><div class="rkl">${l.length?l.map(m=>`<div class="mbr${i===0?' lead':''}"><b>${esc(m.n)}</b></div>`).join(''):'<div style="color:var(--mute)">Nadie todavía.</div>'}</div></details>`}).join('');
+}
+function renderCfg(){
+  $('#tag').textContent=cfg.tag||DEF.tag;
+  $('#recPill').textContent=cfg.rec?'Reclutamiento abierto':'Reclutamiento cerrado';
+  $('#recH').textContent=cfg.rec?'¿Quieres unirte?':'Reclutamiento cerrado';
+  $('#recTxt').textContent=cfg.rec?'El clan está reclutando jugadores. Esto es lo que buscamos:':'Ahora mismo no buscamos jugadores, pero vuelve pronto.';
+  $('#req').innerHTML=(cfg.req||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('');
+  $('#ann').classList.toggle('hide',!cfg.ann);$('#annTxt').textContent=cfg.ann||'';
+  const hi=$('#heroImg');
+  if(cfg.heroAsset){hi.style.backgroundImage=`url("${pub(cfg.heroAsset).replace(/"/g,'%22')}")`;hi.classList.remove('hide');$('#heroSvg').classList.add('hide')}
+  else{hi.classList.add('hide');$('#heroSvg').classList.remove('hide')}
+  const em=$('#emb');if(cfg.emblem){em.src=pub(cfg.emblem);em.classList.remove('hide')}else em.classList.add('hide');
+  renderRoster();renderContact();renderSoc();renderUpload();
+  if(isAdmin)fillAdmin();
+}
+async function loadCfg(){
+  const {data,error}=await sb.from('site_config').select('data').eq('id',1).maybeSingle();
+  if(!error&&data)cfg={...DEF,...data.data};
+  renderCfg();
+}
+
+/* ---------- account state ---------- */
+function renderUpload(){
+  const can=isAdmin||(isMember&&cfg.uploads!==false);
+  $('#subir').classList.toggle('hide',!can);$('#navUp').classList.toggle('hide',!can);
+}
+function renderAcct(){
+  const a=$('#acct');
+  if(!session){a.innerHTML='<button type="button" id="btnLogin">Acceso clan</button>';$('#pend').classList.add('hide')}
+  else{a.innerHTML=`<span>${esc(profile?.game_name||session.user.email)}</span><button type="button" class="ghost" id="btnOut">Salir</button>`;
+    const p=$('#pend');
+    if(profile&&!isMember){p.classList.remove('hide');$('#pendTxt').textContent=(CONF?'¡Email confirmado! ':'')+'Tu cuenta está pendiente de aprobación. Cuando el administrador te apruebe podrás subir fotos y vídeos.'}else p.classList.add('hide')}
+  document.body.classList.toggle('admin',isAdmin);$('#admin').classList.toggle('hide',!isAdmin);
+  renderUpload();renderPosts();
+}
+async function onSession(s){
+  session=s;profile=null;isAdmin=false;isMember=false;
+  if(s){const {data}=await sb.from('profiles').select('id,game_name,approved,is_admin').eq('id',s.user.id).maybeSingle();
+    profile=data||null;isAdmin=!!profile?.is_admin;isMember=!!(profile?.approved||profile?.is_admin)}
+  renderAcct();
+  if(isAdmin){fillAdmin();loadAccounts()}
+}
+$('#acct').addEventListener('click',async e=>{
+  if(e.target.id==='btnLogin')openAuth('in');
+  if(e.target.id==='btnOut'){await sb.auth.signOut()}
+});
+
+/* ---------- auth modal ---------- */
+const amsg=(t,c='')=>{const m=$('#authMsg');m.textContent=t;m.className=c};
+function setMode(m){authMode=m;
+  document.querySelectorAll('#auth .sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  $('#auth .sw').classList.toggle('hide',m==='reset'||m==='newpass');
+  $('#fName').classList.toggle('hide',m!=='up');$('#fPass2').classList.toggle('hide',!(m==='up'||m==='newpass'));
+  $('#fPass').classList.toggle('hide',m==='reset');$('#fEmail').classList.toggle('hide',m==='newpass');
+  $('#authForgot').classList.toggle('hide',m!=='in');
+  $('#auPass').autocomplete=m==='in'?'current-password':'new-password';
+  $('#authH').textContent={in:'Acceso clan',up:'Registro del clan',reset:'Recuperar contraseña',newpass:'Nueva contraseña'}[m];
+  $('#authGo').textContent={in:'Entrar',up:'Crear cuenta',reset:'Enviar email',newpass:'Guardar contraseña'}[m];
+  amsg('');
+}
+function openAuth(m){setMode(m);$('#auth').classList.remove('hide');setTimeout(()=>($('#fEmail').classList.contains('hide')?$('#auPass'):$('#auEmail')).focus(),30)}
+const closeAuth=()=>{$('#auth').classList.add('hide');$('#auPass').value='';$('#auPass2').value=''};
+$('#authX').addEventListener('click',closeAuth);
+$('#auth').addEventListener('click',e=>{if(e.target.id==='auth')closeAuth()});
+document.querySelector('#auth .sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('#authForgot').addEventListener('click',()=>setMode('reset'));
+const ERR={'Invalid login credentials':'Email o contraseña incorrectos.','Email not confirmed':'Aún no has confirmado tu email. Revisa tu correo (y la carpeta de spam).','User already registered':'Ese email ya tiene cuenta. Prueba a entrar.'};
+const tr=e=>ERR[e?.message]||(/rate limit/i.test(e?.message||'')?'Demasiados intentos o emails seguidos. Espera un rato y vuelve a probar.':/Password should/i.test(e?.message||'')?'La contraseña debe tener al menos 8 caracteres.':'Error: '+(e?.message||'inténtalo otra vez'));
+$('#authF').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('#auEmail').value.trim(),pw=$('#auPass').value,pw2=$('#auPass2').value,go=$('#authGo');
+  if(authMode!=='newpass'&&!/^\S+@\S+\.\S+$/.test(email))return amsg('Escribe un email válido.','err');
+  if((authMode==='up'||authMode==='newpass')&&(pw.length<8))return amsg('La contraseña debe tener al menos 8 caracteres.','err');
+  if((authMode==='up'||authMode==='newpass')&&pw!==pw2)return amsg('Las contraseñas no coinciden.','err');
+  go.disabled=true;amsg('Un momento…');
+  try{
+    if(authMode==='in'){const {error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error;closeAuth()}
+    else if(authMode==='up'){const name=$('#auName').value.trim();if(!name){go.disabled=false;return amsg('Pon tu nombre en el juego.','err')}
+      const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{game_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+      if(data?.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)amsg('Ese email ya tiene cuenta. Prueba a entrar.','err');
+      else amsg('¡Cuenta creada! Te hemos enviado un email: pulsa el enlace para confirmarla (mira también en spam). Después, el administrador tiene que aprobarte para poder subir contenido.','ok')}
+    else if(authMode==='reset'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;amsg('Si ese email tiene cuenta, te llegará un enlace para cambiar la contraseña.','ok')}
+    else if(authMode==='newpass'){const {error}=await sb.auth.updateUser({password:pw});if(error)throw error;amsg('Contraseña cambiada. Ya puedes usar la web.','ok');setTimeout(closeAuth,1500)}
+  }catch(err){amsg(tr(err),'err')}
+  go.disabled=false;
+});
+
+/* ---------- gallery ---------- */
+async function loadPosts(){
+  const {data,error}=await sb.from('posts').select('id,user_id,author_name,type,path,title,created_at').order('created_at',{ascending:false}).limit(120);
+  if(error){$('#status').textContent='No se pudo cargar la galería.';$('#status').classList.remove('hide');return}
+  posts=data||[];renderPosts();
+}
+function renderPosts(){
+  const st=$('#status'),list=posts.filter(p=>filter==='all'||p.type===filter);
+  if(!posts.length){st.textContent='Todavía no hay fotos ni vídeos.';st.classList.remove('hide');$('#grid').innerHTML='';return}
+  if(!list.length){st.textContent='No hay nada en este filtro.';st.classList.remove('hide')}else st.classList.add('hide');
+  const me=session?.user?.id;
+  $('#grid').innerHTML=list.map(p=>{
+    const src=esc(pub(p.path));
+    const media=p.type==='video'?`<video class="m" src="${src}" controls preload="metadata" playsinline></video>`:`<button class="m" type="button" data-zoom="${src}" style="background:#000 url('${src}') center/cover" aria-label="Ampliar ${esc(p.title)}"></button>`;
+    const d=new Date(p.created_at).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+    const canDel=isAdmin||(me&&p.user_id===me);
+    return `<article class="card">${media}<div class="b"><div><div class="t"><span class="badge">${p.type==='video'?'VÍDEO':'FOTO'}</span>${esc(p.title)}</div><div class="s">${p.author_name?esc(p.author_name)+' · ':''}${esc(d)}</div></div>${canDel?`<button class="del" type="button" data-del="${esc(p.id)}">Borrar</button>`:''}</div></article>`}).join('');
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPosts()});
+$('#grid').addEventListener('click',async e=>{
+  const z=e.target.closest('[data-zoom]');if(z){$('#lbImg').src=z.dataset.zoom;$('#lb').classList.remove('hide');$('#lbX').focus();return}
+  const d=e.target.closest('[data-del]');if(!d)return;
+  if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='¿Seguro?';setTimeout(()=>{d.dataset.sure='';d.textContent='Borrar'},3000);return}
+  const p=posts.find(x=>x.id===d.dataset.del);d.disabled=true;
+  const {error}=await sb.from('posts').delete().eq('id',p.id);
+  if(error){d.disabled=false;d.textContent='No se pudo';return}
+  await sb.storage.from('media').remove([p.path]);
+  posts=posts.filter(x=>x.id!==p.id);renderPosts();
+});
+const closeLb=()=>$('#lb').classList.add('hide');
+$('#lbX').addEventListener('click',closeLb);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeAuth()}});
+
+/* ---------- upload ---------- */
+const fileIn=$('#upFile'),drop=$('#drop');
+function showPrev(){const f=fileIn.files[0],pv=$('#prev');if(f&&f.type.startsWith('image/')){pv.src=URL.createObjectURL(f);pv.classList.remove('hide')}else pv.classList.add('hide')}
+fileIn.addEventListener('change',showPrev);
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('on')));
+drop.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length){fileIn.files=e.dataTransfer.files;showPrev()}});
+const extOf=f=>({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'}[f.type]);
+async function putFile(f,prefix=''){
+  const ext=extOf(f);if(!ext)throw new Error('Formato no admitido. Usa JPG, PNG, WEBP, GIF, MP4, WEBM o MOV.');
+  if(f.size>50*1024*1024)throw new Error('El archivo pasa de 50 MB. Recórtalo o comprímelo.');
+  const path=`${session.user.id}/${prefix}${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const {error}=await sb.storage.from('media').upload(path,f,{contentType:f.type,upsert:false});
+  if(error)throw error;return path;
+}
+$('#upForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=fileIn.files[0],t=$('#upTitle').value.trim(),msg=$('#upMsg'),btn=$('#upBtn');
+  if(!f||!t||!session)return;
+  btn.disabled=true;msg.textContent='Subiendo '+(f.size/1048576).toFixed(1)+' MB…';
+  try{
+    const path=await putFile(f);
+    const {error}=await sb.from('posts').insert({type:f.type.startsWith('video/')?'video':'image',path,title:t});
+    if(error){await sb.storage.from('media').remove([path]);throw error}
+    msg.textContent='¡Publicado!';e.target.reset();$('#prev').classList.add('hide');loadPosts();
+  }catch(err){msg.textContent=/row-level|security|403|Unauthorized/i.test(err?.message||'')?'Tu cuenta aún no está aprobada para subir contenido.':(err?.message||'No se pudo subir. Prueba otra vez.')}
+  btn.disabled=false;
+});
+
+/* ---------- admin ---------- */
+async function loadAccounts(){
+  const {data,error}=await sb.from('profiles').select('id,game_name,email,approved,is_admin,created_at').order('created_at',{ascending:false});
+  const box=$('#aAcc');
+  if(error){box.innerHTML='<div class="msg">No se pudieron cargar las cuentas.</div>';return}
+  const list=(data||[]).filter(p=>!p.is_admin);
+  box.innerHTML=list.length?list.map(p=>`<div class="acc"><b>${esc(p.game_name||'(sin nombre)')}</b>${p.approved?'<span class="tagp tagok">Aprobado</span>':'<span class="tagp">Pendiente</span>'}<small>${esc(p.email)}</small><div class="bt">${p.approved?`<button class="ghost" type="button" data-ap="${esc(p.id)}" data-v="0">Quitar permiso</button>`:`<button type="button" data-ap="${esc(p.id)}" data-v="1">Aprobar</button>`}</div></div>`).join(''):'<div class="msg">Nadie se ha registrado todavía.</div>';
+}
+$('#aAcc').addEventListener('click',async e=>{const b=e.target.closest('[data-ap]');if(!b)return;b.disabled=true;
+  const {error}=await sb.from('profiles').update({approved:b.dataset.v==='1'}).eq('id',b.dataset.ap);
+  if(error){b.disabled=false;b.textContent='Error';return}loadAccounts()});
+function fillAdmin(){
+  if(document.activeElement&&$('#admin').contains(document.activeElement))return;
+  $('#aTag').value=cfg.tag||'';$('#aAnn').value=cfg.ann||'';$('#aRec').checked=!!cfg.rec;$('#aReq').value=cfg.req||'';$('#aContact').value=cfg.contact||'';$('#aUp').checked=cfg.uploads!==false;$('#aFb').value=cfg.fb||'';$('#aIg').value=cfg.ig||'';$('#aTt').value=cfg.tt||'';
+  if(!mDirty)draftMembers=[...(cfg.members||[])];renderMembers();
+}
+function renderMembers(){$('#aMembers').innerHTML=draftMembers.map((m,i)=>`<div class="mem"><span><b>${esc(m.n)}</b> · ${esc(m.r)}</span><button class="ghost" type="button" data-rm="${i}">Quitar</button></div>`).join('')||'<div class="msg">Sin miembros todavía.</div>'}
+$('#aMembers').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){draftMembers.splice(+b.dataset.rm,1);mDirty=true;renderMembers();$('#aMsg').textContent='Cambios sin guardar.'}});
+$('#aMAdd').addEventListener('click',()=>{const n=$('#aMName').value.trim();if(!n)return;draftMembers.push({n,r:$('#aMRank').value});mDirty=true;$('#aMName').value='';renderMembers();$('#aMsg').textContent='Cambios sin guardar.'});
+$('#aBg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#aMsg').textContent='Subiendo fondo…';try{newBg=await putFile(f,'hero-');$('#aMsg').textContent='Fondo listo. Pulsa Guardar.'}catch(err){$('#aMsg').textContent=err?.message||'No se pudo subir el fondo.'}});
+$('#aEmb').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#aMsg').textContent='Subiendo emblema…';try{newEmb=await putFile(f,'emblem-');$('#aMsg').textContent='Emblema listo. Pulsa Guardar.'}catch(err){$('#aMsg').textContent=err?.message||'No se pudo subir el emblema.'}});
+$('#aBgReset').addEventListener('click',()=>{newBg='';$('#aMsg').textContent='Se usará el fondo original al guardar.'});
+$('#aSave').addEventListener('click',async()=>{
+  const b=$('#aSave');b.disabled=true;
+  const {data:cur}=await sb.from('site_config').select('data').eq('id',1).maybeSingle();
+  const base={...DEF,...(cur?.data||{})};
+  const next={...base,tag:$('#aTag').value.trim(),ann:$('#aAnn').value.trim(),rec:$('#aRec').checked,req:$('#aReq').value.trim(),contact:$('#aContact').value.trim(),uploads:$('#aUp').checked,fb:$('#aFb').value.trim(),ig:$('#aIg').value.trim(),tt:$('#aTt').value.trim(),members:mDirty?draftMembers:(base.members||[])};
+  if(newBg!==undefined)next.heroAsset=newBg;
+  if(newEmb!==undefined)next.emblem=newEmb;
+  const {error}=await sb.from('site_config').upsert({id:1,data:next,updated_at:new Date().toISOString()});
+  if(error)$('#aMsg').textContent='No se pudo guardar.';else{cfg=next;newBg=undefined;newEmb=undefined;mDirty=false;$('#aMsg').textContent='Guardado.';renderCfg()}
+  b.disabled=false;
+});
+$('#sideBtn').addEventListener('click',()=>$('#admin').classList.toggle('open'));
+
+/* ---------- start ---------- */
+renderCfg();loadCfg();loadPosts();
+sb.auth.onAuthStateChange((ev,s)=>{
+  if(ev==='PASSWORD_RECOVERY'){openAuth('newpass')}
+  setTimeout(()=>onSession(s),0);
+});
+}
+</script>
+</body>
+</html>
